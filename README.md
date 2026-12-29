@@ -23,3 +23,10 @@ npm start
 ```
 
 Open http://localhost:3000 with your favorite browser to see your project.
+
+## Design system & motion
+
+- Tokens (colors, fonts) live in `tailwind.config.js` and as CSS variables at the top of `src/index.css`, together with the shared primitives: buttons (`.btn-*`), spotlight cards (`.spot`), the conic border (`.conic-ring`), the reveal system (`[data-reveal]`) and ambient keyframes.
+- Motion hooks are in `src/hooks/motion.js` (`useRevealObserver`, `useScrollProgress`, `useInView`, `useMagnetic`, `usePrefersReducedMotion`). Add `data-reveal` (optionally `="fade" | "scale" | "left"` and `style={{ '--d': ms }}`) to any element to animate it in.
+- The hero hull is a dependency-free canvas renderer in `src/components/hero/KeelCanvas.js`; it pauses off-screen and renders a single static frame under `prefers-reduced-motion`.
+- Service illustrations are inline SVG (`src/components/services/Illustrations.js`); the scroll-assembled architecture stack is `src/components/Keel.js`.

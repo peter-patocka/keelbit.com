@@ -1,6 +1,4 @@
-import React, { useEffect } from 'react';
-import AOS from 'aos';
-import "aos/dist/aos.css";
+import React from 'react';
 import './index.css';
 import {
   BrowserRouter as Router,
@@ -11,39 +9,28 @@ import {
 import Home from './pages/Home';
 import Contact from './pages/Contact';
 
-import {useDocTitle} from './components/CustomHook';
+import NavBar from './components/Navbar/NavBar';
+import ScrollProgress from './components/ScrollProgress';
+import { useDocTitle } from './components/CustomHook';
 import ScrollToTop from './components/ScrollToTop';
+import { useRevealObserver } from './hooks/motion';
 
 function App() {
-  useEffect(() => {
-    const aos_init = () => {
-      AOS.init({
-        once: true,
-        duration: 1000,
-        easing: 'ease-out-cubic',
-      });
-    }
-
-    window.addEventListener('load', () => {
-      aos_init();
-    });
-  }, []);
-
+  useRevealObserver();
   useDocTitle("Keelbit | IT software development and digital solutions provider");
 
   return (
-    <>
-      <Router>
-        <ScrollToTop>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </ScrollToTop>
-      </Router>
-    </>
+    <Router>
+      <ScrollToTop>
+        <ScrollProgress />
+        <NavBar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </ScrollToTop>
+    </Router>
   );
 }
-
 
 export default App;
